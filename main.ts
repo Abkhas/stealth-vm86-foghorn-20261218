@@ -1,16 +1,16 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
-//
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// THE FOGHORN PIER hand-in (Node 22, standard library only).
+// Fog banks drift across a dawn pier and hide the thief inside their white
+// columns: a clear cone reads you at 28%/s, fog only 4%/s, and
+// HARBOURMASTER CULL sees through fog. Bank $260 safe or carry the $640
+// strongbox and lose it all if caught; buy a foghorn blast or an oilskin.
+// 384 piers, 1,152 wardens, 1,152 medals, bot-verified crossable unseen.
+// This program copies game/ and screenshots/ beside it to /output and
+// writes /output/dossier.json with the vendored make.fun library.
+// Play locally: `node serve.ts`, then http://localhost:8080.
+// Outside the grader: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+export const FOGHORN_PIER_TITLE = 'THE FOGHORN PIER';
+export const FOGHORN_PIER_SCALE = { piers: 384, wardens: 1152, medals: 1152 };
+console.log(`${FOGHORN_PIER_TITLE}: ${FOGHORN_PIER_SCALE.piers} piers, fog hides you, CULL sees through it`);
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
